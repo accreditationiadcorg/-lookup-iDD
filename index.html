@@ -123,7 +123,19 @@
         </div>
     </div>
 
-    <!-- أكواد الجافاسكريبت للتحويل واستقبال السيريال تلقائياً -->
+    <!-- أكواد الجافاسكريبت للتحويل -->
+    <script>
+        // إظهار وإخفاء قائمة الـ Program عند تفعيل الـ Instructor
+        document.getElementById('isInstructor').addEventListener('change', function() {
+            var programRow = document.getElementById('program_id_row');
+            if (this.checked) {
+                programRow.style.display = 'block';
+            } else {
+                programRow.style.display = 'none';
+            }
+        });
+
+<!-- أكواد الجافاسكريبت للتحويل واستقبال السيريال تلقائياً -->
     <script>
         // التقاط السيريال من الرابط (Query Parameter) وضعه تلقائياً في خانة الإدخال عند تحميل الصفحة
         window.addEventListener('DOMContentLoaded', function() {
@@ -172,3 +184,5 @@
     </script>
 </body>
 </html>
+
+
