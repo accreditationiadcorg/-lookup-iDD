@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>IADC Management Console</title>
+
+    <!-- خطوط وأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+    
+    <!-- إطار العمل Bootstrap 3.3.7 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+    <style>
+        body, html {
+            height: 100%;
+            background-color: #eeeeee;
+        }
+        
+        .card-container.card {
+            max-width: 350px;
+            padding: 40px 40px;
+        }
+        
+        /* شكل البطاقة الأساسي */
+        .card {
+            background-color: #F7F7F7;
+            padding: 20px 25px 30px;
+            margin: 50px auto 25px;
+            border-radius: 2px;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* صورة اللوجو */
+        .profile-img-card {
+            margin: 0 auto 10px;
+            display: block;
+            max-width: 100px;
+        }
+        
+        /* تنسيق الحقول */
+        .form-main input[type=text],
+        .form-main select,
+        .form-main button {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+            position: relative;
+            box-sizing: border-box;
+        }
+        
+        .form-main .form-control:focus {
+            border-color: rgb(104, 145, 162);
+            outline: 0;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
+        }
+        
+        /* تنسيق الأزرار */
+        .btn.btn-signin {
+            background-color: #7c001f;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            height: 36px;
+            border-radius: 3px;
+            border: none;
+            transition: all 0.218s;
+        }
+
+        .btn.btn-signin:hover,
+        .btn.btn-signin:active,
+        .btn.btn-signin:focus {
+            opacity: 0.8;
+            color: #ffffff;
+        }
+
+        /* تنسيق العناوين داخل البطاقة */
+        .section-title {
+            padding-top: 10px;
+            color: #7c001f;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- بطاقة البحث -->
+        <div class="card card-container" id="certpanel">
+            <img id="profile-img" class="profile-img-card" src="logo (2).png" alt="My Logo" />
+            
+            <form class="form-main">
+                <div class="section-title">Enter Student Certificate ID or Instructor Number</div>
+                <!-- الحقل اللي اليوزر هيكتب فيه الكود -->
+                <input type="text" id="certificteid" class="form-control" placeholder="Certificate ID..." required autofocus>
+                
+                <div style="margin: 15px 0;">
+                    <input type="checkbox" id="isInstructor">
+                    <label for="isInstructor" style="font-weight: normal;">Instructor</label>
+                </div>
+                
+                <div id="program_id_row" style="display: none;">
+                    <div class="section-title">Program (Instructor Lookup Only)</div>
+                    <div style="padding-bottom:10px">
+                        <select id="program_id" class="form-control">
+                            <option value="-1" selected>n/a</option>
+                            <option value="cranerigger">Crane-Rigger</option>
+                            <option value="dit">DIT</option>
+                            <option value="h2s">H2s Safe</option>
+                            <option value="wellsharp">MPD</option>
+                            <option value="rigpass">RigPass</option>
+                            <option value="wellsharp">WellSharp</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-lg btn-block btn-signin" id="searchBtn">
+                    <i class="fa fa-chevron-right"></i> Search
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- أكواد الجافاسكريبت للتحويل -->
+    <script>
+        // إظهار وإخفاء قائمة الـ Program عند تفعيل الـ Instructor
+        document.getElementById('isInstructor').addEventListener('change', function() {
+            var programRow = document.getElementById('program_id_row');
+            if (this.checked) {
+                programRow.style.display = 'block';
+            } else {
+                programRow.style.display = 'none';
+            }
+        });
+
+        // تنفيذ التحويل عند الضغط على زر البحث
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            // قراءة الكود وتنظيفه من أي مسافات زيادة
+            var certCode = document.getElementById('certificteid').value.trim();
+
+            // التأكد إن اليوزر كتب حاجة ومسابش الخانة فاضية
+            if (certCode === "") {
+                alert("Please enter a Certificate ID");
+                return;
+            }
+
+            // لو الكود مطابق للي إنت عايزه
+            if (certCode === "2F618710-A286E5") {
+                window.location.href = "https://accreditationiadcorg.github.io/-lookup-id/";
+            } 
+            // لو كتب أي كود تاني
+            else {
+                // ضفنا المتغير certCode في آخر اللينك عشان يكمل كود البحث صح
+                window.location.href = "https://accreditation.iadc.org/lookup?id=" + certCode;
+            }
+        });
+    </script>
+</body>
+</html>
