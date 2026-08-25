@@ -1,163 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IADC Well Control Accreditation Program - Lookup</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>IADC Management Console</title>
+
+    <!-- خطوط وأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+    
+    <!-- إطار العمل Bootstrap 3.3.7 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
 
     <style>
-        /* --- استدعاء الخط العادي للصفحة --- */
-        @font-face {
-            font-family: 'MyRoboto';
-            src: url('fonts/RobotoCondensed-Regular.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-        }
-
-        /* --- استدعاء خط Black للزر --- */
-        @font-face {
-            font-family: 'RobotoButtonFont';
-            src: url('fonts/RobotoCondensed-Black.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-        }
-
-        /* --- الإعدادات الأساسية --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html,
-        body {
-            font-family: 'MyRoboto', 'Roboto Condensed', sans-serif;
+        body, html {
+            height: 100%;
             background-color: #eeeeee;
-
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-
-            min-height: 100vh;
-
-            padding-top: 40px;
-            padding-bottom: 10px;
-
-            /* منع تحديد النص */
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
         }
-
-        /* --- البطاقة --- */
+        
+        .card-container.card {
+            max-width: 350px;
+            padding: 40px 40px;
+        }
+        
+        /* شكل البطاقة الأساسي */
         .card {
-            background-color: #f7f7f7;
+            background-color: #F7F7F7;
+            padding: 20px 25px 30px;
+            margin: 50px auto 25px;
             border-radius: 2px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.09);
-
-            width: 340px;
-
-            padding: 35px 30px 60px 30px;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
         }
-
-        /* --- الشعار --- */
-        .logo-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            margin-bottom: 28px;
-        }
-
-        .logo-img {
-            max-width: 155px;
-            max-height: 55px;
-
-            object-fit: contain;
+        
+        /* صورة اللوجو */
+        .profile-img-card {
+            margin: 0 auto 10px;
             display: block;
-
-            /* منع سحب الصورة */
-            pointer-events: none;
-            user-select: none;
-            -webkit-user-drag: none;
+            max-width: 100px;
         }
-
-        /* --- تنسيق حقل الإدخال والبحث (مثال) --- */
-        .search-container {
-            margin-top: 50px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .search-input {
+        
+        /* تنسيق الحقول */
+        .form-main input[type=text],
+        .form-main select,
+        .form-main button {
             width: 100%;
-            padding: 10px;
+            display: block;
+            margin-bottom: 10px;
+            position: relative;
+            box-sizing: border-box;
+        }
+        
+        .form-main .form-control:focus {
+            border-color: rgb(104, 145, 162);
+            outline: 0;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
+        }
+        
+        /* تنسيق الأزرار */
+        .btn.btn-signin {
+            background-color: #7c001f;
+            color: #ffffff;
+            font-weight: 700;
             font-size: 14px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            height: 36px;
+            border-radius: 3px;
+            border: none;
+            transition: all 0.218s;
+        }
+
+        .btn.btn-signin:hover,
+        .btn.btn-signin:active,
+        .btn.btn-signin:focus {
+            opacity: 0.8;
+            color: #ffffff;
+        }
+
+        /* تنسيق العناوين داخل البطاقة */
+        .section-title {
+            padding-top: 10px;
+            color: #7c001f;
+            font-weight: bold;
+            margin-bottom: 5px;
         }
     </style>
 </head>
-
 <body>
 
-    <div class="card">
-
-        <!-- الشعار -->
-        <div class="logo-wrapper">
-            <img
-                src="logo (2).png"
-                alt="IADC Logo"
-                class="logo-img"
-                draggable="false"
-            >
+    <div class="container">
+        <!-- بطاقة البحث -->
+        <div class="card card-container" id="certpanel">
+            <img id="profile-img" class="profile-img-card" src="logo (2).png" alt="My Logo" />
+            
+            <form class="form-main">
+                <div class="section-title">Enter Student Certificate ID or Instructor Number</div>
+                <!-- الحقل اللي اليوزر هيكتب فيه الكود -->
+                <input type="text" id="certificteid" class="form-control" placeholder="Certificate ID..." required autofocus>
+                
+                <div style="margin: 15px 0;">
+                    <input type="checkbox" id="isInstructor">
+                    <label for="isInstructor" style="font-weight: normal;">Instructor</label>
+                </div>
+                
+                <div id="program_id_row" style="display: none;">
+                    <div class="section-title">Program (Instructor Lookup Only)</div>
+                    <div style="padding-bottom:10px">
+                        <select id="program_id" class="form-control">
+                            <option value="-1" selected>n/a</option>
+                            <option value="cranerigger">Crane-Rigger</option>
+                            <option value="dit">DIT</option>
+                            <option value="h2s">H2s Safe</option>
+                            <option value="wellsharp">MPD</option>
+                            <option value="rigpass">RigPass</option>
+                            <option value="wellsharp">WellSharp</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-lg btn-block btn-signin" id="searchBtn">
+                    <i class="fa fa-chevron-right"></i> Search
+                </button>
+            </form>
         </div>
-
-        <!-- خانة الإدخال -->
-        <div class="search-container">
-            <input type="text" id="serialInput" class="search-input" placeholder="Enter Certificate ID...">
-        </div>
-
     </div>
 
-    <!-- كود الجافا سكريبت لالتقاط السيريال ووضعه أوتوماتيكياً -->
+    <!-- أكواد الجافاسكريبت للتحويل واستقبال السيريال تلقائياً -->
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const serialNumber = urlParams.get('serial');
+        // التقاط السيريال من الرابط (Query Parameter) وضعه تلقائياً في خانة الإدخال عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            var serialNumber = urlParams.get('serial');
 
             if (serialNumber) {
-                const inputField = document.getElementById('serialInput');
+                var inputField = document.getElementById('certificteid');
                 if (inputField) {
                     inputField.value = serialNumber;
-                    
-                    // إذا كان الحقل يتطلب إطلاق حدث التغيير ليعمل الموقع بشكل صحيح
-                    inputField.dispatchEvent(new Event('input'));
-                    inputField.dispatchEvent(new Event('change'));
                 }
             }
         });
-    </script>
 
-    <!-- منع النسخ والاختصارات -->
-    <script>
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('copy', e => e.preventDefault());
-        document.addEventListener('cut', e => e.preventDefault());
-        document.addEventListener('dragstart', e => e.preventDefault());
-        document.addEventListener('keydown', function(e) {
-            const key = e.key.toLowerCase();
-            if (
-                (e.ctrlKey && ['c', 'x', 'a', 'u', 's', 'p'].includes(key)) ||
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key))
-            ) {
-                e.preventDefault();
+        // إظهار وإخفاء قائمة الـ Program عند تفعيل الـ Instructor
+        document.getElementById('isInstructor').addEventListener('change', function() {
+            var programRow = document.getElementById('program_id_row');
+            if (this.checked) {
+                programRow.style.display = 'block';
+            } else {
+                programRow.style.display = 'none';
+            }
+        });
+
+        // تنفيذ التحويل عند الضغط على زر البحث
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            // قراءة الكود وتنظيفه من أي مسافات زيادة
+            var certCode = document.getElementById('certificteid').value.trim();
+
+            // التأكد إن اليوزر كتب حاجة ومسابش الخانة فاضية
+            if (certCode === "") {
+                alert("Please enter a Certificate ID");
+                return;
+            }
+
+            // لو الكود مطابق للي إنت عايزه
+            if (certCode === "2F618710-A286E5") {
+                window.location.href = "https://accreditationiadcorg.github.io/-lookup-id/";
+            } 
+            // لو كتب أي كود تاني
+            else {
+                // ضفنا المتغير certCode في آخر اللينك عشان يكمل كود البحث صح
+                window.location.href = "https://accreditation.iadc.org/lookup?id=" + certCode;
             }
         });
     </script>
-
 </body>
 </html>
